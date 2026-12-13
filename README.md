@@ -44,6 +44,12 @@ knowledge base in minutes.
 
 ## Quickstart
 
+### Test a source citation
+
+Index [the fictional onboarding guide](samples/onboarding.md) in a test collection. Ask *When can I open the workshop files?* Expect an answer mentioning Company Portal compliance with a citation to `onboarding.md`, section *First sign-in*. Ask for the Wi-Fi password as a negative control. The document supplies no password.
+
+For a repeatable dependency set, use Python 3.12 on Linux x86-64 in a fresh virtual environment. From the repository root run `python -m pip install -r requirements.txt -c constraints-py312.txt`. The [December 2026 snapshot](constraints-py312.txt) includes transitive dependencies. It was checked with the package resolver. Cloud resources, model availability and permissions still need separate verification.
+
 ```bash
 git clone https://github.com/JayRHa/foundry-iq-toolkit.git
 cd foundry-iq-toolkit
@@ -89,6 +95,8 @@ foundry_iq.py list            List knowledge sources and knowledge bases
    Framework, or any MCP-capable client.
 
 ## Cost Notes
+
+Record the names of the source, knowledge base and any generated index, indexer, data source and skillset before running the sample. Search capacity, model calls and blob storage can incur charges. After testing, remove the sample knowledge base and source, then check for remaining generated objects in the portal. Remove only dedicated lab resources. Deleting a sample index leaves the search service running.
 
 Agentic retrieval bills reranking tokens on Azure AI Search plus LLM tokens
 for query planning / answer synthesis. Biggest lever is the reasoning effort:
